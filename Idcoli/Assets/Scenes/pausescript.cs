@@ -29,7 +29,7 @@ public class pausescript : MonoBehaviour
         isPaused = !isPaused;
         image.SetActive(true);
         menu.SetActive(false);
-        joystic.SetActive(!isPaused);
+        joystic.SetActive(false);
 
         pauseCanvas.SetActive(isPaused);
 
@@ -37,9 +37,13 @@ public class pausescript : MonoBehaviour
     }
     public void restartgame()
     {
+        isPaused = false;
         pauseCanvas.SetActive(false);
         image.SetActive(false);
-        gameManager.RestartCurrentLevel();
+        gameManager.RestartGame();
+        joystic.SetActive(true);
+        menu.SetActive(true);
+        Time.timeScale = 1f;
 
     }
     public void ResumeGame()
@@ -50,6 +54,6 @@ public class pausescript : MonoBehaviour
         pauseCanvas.SetActive(false);
         Time.timeScale = 1f;
         joystic.SetActive(true);
-        menu.SetActive(false);
+        menu.SetActive(true);
     }
 }

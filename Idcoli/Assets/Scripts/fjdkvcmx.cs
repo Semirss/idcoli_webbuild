@@ -7,7 +7,7 @@ public class fjdkvcmx : MonoBehaviour, IPointerClickHandler
     // Trigger your scene load
     public void Onpress()
     {
-        SceneManager.LoadScene(0);
+        SceneManager.LoadScene(2);
     }
 
     // Called by mouse click OR touch on WebGL/mobile
