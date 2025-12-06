@@ -1847,7 +1847,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f6d1574791b8534cb9ee838a1b0613a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  GameManager1: {fileID: 0}
 --- !u!1 &4303454936257962888
 GameObject:
   m_ObjectHideFlags: 0
@@ -1982,7 +1981,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46896f7b654859b499c976b29e36425a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dripPrefab: {fileID: 1404852964024630581, guid: c74a9de398467c747b667916073a2f59, type: 3}
   dripInterval: 3
 --- !u!1 &4515668390027441832
 GameObject:
@@ -3932,7 +3930,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46896f7b654859b499c976b29e36425a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dripPrefab: {fileID: 1404852964024630581, guid: c74a9de398467c747b667916073a2f59, type: 3}
   dripInterval: 4
 --- !u!1 &5980433427462463209
 GameObject:
@@ -4624,12 +4621,12 @@ GameObject:
   m_Component:
   - component: {fileID: 7890719856489152188}
   m_Layer: 0
-  m_Name: level 0
+  m_Name: level 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &7890719856489152188
 Transform:
   m_ObjectHideFlags: 0

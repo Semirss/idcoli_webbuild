@@ -5,6 +5,9 @@ using System.Collections.Generic;
 
 public class GameManager1 : MonoBehaviour
 {
+    // Singleton instance
+    public static GameManager1 Instance { get; private set; }
+
     [SerializeField] private GameObject levels;
     [SerializeField] private GameObject welcomeCanvas;
     [SerializeField] private GameObject bacteria;
@@ -14,7 +17,7 @@ public class GameManager1 : MonoBehaviour
     [SerializeField] private float fadeout = 1.0f;
 
     [Header("Level Management")]
-    [SerializeField] private List<GameObject> levelPrefabs = new List<GameObject>();
+    [SerializeField] private List<GameObject> levelPrefabs = new List<GameObject>(); // Level prefabs for instantiation
     [SerializeField] private List<Transform> playerSpawnPositions = new List<Transform>();
 
     [Header("UI Canvases")]
@@ -23,7 +26,24 @@ public class GameManager1 : MonoBehaviour
     private int currentLevelIndex = 0;
     private int currentIndex;
     private GameObject currentBacteria; // Reference to the current bacteria instance
+    private GameObject currentLevelInstance; // Reference to the current level instance in scene
     private JoystickMove[] joystickMoveScripts; // Reference to joystick scripts
+
+    private void Awake()
+    {
+        // Singleton pattern implementation
+        if (Instance == null)
+        {
+            Instance = this;
+            // Optional: Uncomment if you want GameManager to persist across scenes
+            // DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+            return;
+        }
+    }
 
     private void Start()
     {
@@ -44,6 +64,12 @@ public class GameManager1 : MonoBehaviour
     // NEW METHOD: Show level complete canvas
     public void ShowLevelCompleteCanvas()
     {
+        if (!gameObject.activeInHierarchy)
+        {
+            Debug.LogWarning("GameManager GameObject is inactive! Activating...");
+            gameObject.SetActive(true);
+        }
+
         if (levelCompleteCanvas != null)
         {
             levelCompleteCanvas.SetActive(true);
@@ -63,6 +89,12 @@ public class GameManager1 : MonoBehaviour
     // UPDATED METHOD: Now called from the "Next" button
     public void GoToNextLevel()
     {
+        if (!gameObject.activeInHierarchy)
+        {
+            Debug.LogWarning("GameManager GameObject is inactive! Activating...");
+            gameObject.SetActive(true);
+        }
+
         if (levelCompleteCanvas != null)
             levelCompleteCanvas.SetActive(false);
 
@@ -85,18 +117,19 @@ public class GameManager1 : MonoBehaviour
         // Skip fade effects entirely for now
         // yield return fadein.Instance.FadeOut(fadeout);
 
-        // Deactivate current level
-        if (levelPrefabs[currentLevelIndex] != null)
+        // Destroy current level instance
+        if (currentLevelInstance != null)
         {
-            levelPrefabs[currentLevelIndex].SetActive(false);
+            Destroy(currentLevelInstance);
         }
 
         currentLevelIndex++;
 
-        // Activate next level
+        // Instantiate new level from prefab
         if (levelPrefabs[currentLevelIndex] != null)
         {
-            levelPrefabs[currentLevelIndex].SetActive(true);
+            currentLevelInstance = Instantiate(levelPrefabs[currentLevelIndex]);
+            Debug.Log($"Level {currentLevelIndex + 1} instantiated");
         }
 
         // Destroy old bacteria and instantiate new one at spawn position
@@ -135,6 +168,12 @@ public class GameManager1 : MonoBehaviour
     // NEW METHOD: Restart current level
     public void RestartCurrentLevel()
     {
+        if (!gameObject.activeInHierarchy)
+        {
+            Debug.LogWarning("GameManager GameObject is inactive! Activating...");
+            gameObject.SetActive(true);
+        }
+
         StartCoroutine(RestartLevelRoutine());
     }
 
@@ -145,11 +184,17 @@ public class GameManager1 : MonoBehaviour
         // Optional: Add fade effects here
         // yield return fadein.Instance.FadeOut(fadeout);
 
-        // Deactivate and reactivate current level to reset it
+        // Destroy current level instance
+        if (currentLevelInstance != null)
+        {
+            Destroy(currentLevelInstance);
+        }
+
+        // Instantiate current level again from prefab
         if (levelPrefabs[currentLevelIndex] != null)
         {
-            levelPrefabs[currentLevelIndex].SetActive(false);
-            levelPrefabs[currentLevelIndex].SetActive(true);
+            currentLevelInstance = Instantiate(levelPrefabs[currentLevelIndex]);
+            Debug.Log($"Level {currentLevelIndex + 1} re-instantiated");
         }
 
         // Destroy old bacteria and instantiate new one at current level's spawn position
@@ -181,8 +226,6 @@ public class GameManager1 : MonoBehaviour
         {
             levelCompleteCanvas.SetActive(false);
         }
-
-        
 
         Debug.Log($"Level {currentLevelIndex + 1} restarted successfully");
 
@@ -249,12 +292,20 @@ public class GameManager1 : MonoBehaviour
 
     private void SetupLevels()
     {
-        for (int i = 0; i < levelPrefabs.Count; i++)
+        // Ensure no levels are active initially
+        foreach (GameObject level in levelPrefabs)
         {
-            if (levelPrefabs[i] != null)
+            if (level != null && level.scene.IsValid())
             {
-                levelPrefabs[i].SetActive(i == 0);
+                Debug.LogWarning($"Level prefab {level.name} is already in the scene. Please ensure level prefabs are not placed in the scene but only in the list.");
             }
+        }
+
+        // Instantiate first level
+        if (levelPrefabs[0] != null)
+        {
+            currentLevelInstance = Instantiate(levelPrefabs[0]);
+            Debug.Log("Initial level instantiated: " + levelPrefabs[0].name);
         }
 
         // Instantiate initial bacteria at first spawn position

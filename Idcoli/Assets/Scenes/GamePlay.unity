@@ -135,6 +135,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 7460393226379586022, guid: f2f8035bf851b90478825bd97c0c7f29, type: 3}
   m_PrefabInstance: {fileID: 3224750339593781297}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &940651490 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8137507297523010733, guid: 9ac080b2e19b529479aa794e5b3d3f7d, type: 3}
+  m_PrefabInstance: {fileID: 4384567264764747340}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1059536048 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 904454457881800301, guid: f2f8035bf851b90478825bd97c0c7f29, type: 3}
@@ -310,6 +315,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1370395163
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1370395164}
+  - component: {fileID: 1370395165}
+  m_Layer: 0
+  m_Name: Drippoolingcountr
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1370395164
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1370395163}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 940651490}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1370395165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1370395163}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85debc27cb9324b4cac0d6d3abf84f21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  dripPrefab: {fileID: 1404852964024630581, guid: c74a9de398467c747b667916073a2f59, type: 3}
+  poolSize: 30
 --- !u!4 &14888938890787178 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4292034462753676228, guid: eaa8a2e05aaf99c4ea3f6e5bdfeddc5f, type: 3}
@@ -980,6 +1031,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: level5
       objectReference: {fileID: 0}
+    - target: {fileID: 246133369584193095, guid: 9ac080b2e19b529479aa794e5b3d3f7d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2804224752775936472, guid: 9ac080b2e19b529479aa794e5b3d3f7d, type: 3}
       propertyPath: m_SceneBindings.Array.data[3].value
       value: 
@@ -1024,13 +1079,36 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2970208063498548144, guid: 9ac080b2e19b529479aa794e5b3d3f7d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4740892184783858586, guid: 9ac080b2e19b529479aa794e5b3d3f7d, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5119541265787627073, guid: 9ac080b2e19b529479aa794e5b3d3f7d, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5136346719827636227, guid: 9ac080b2e19b529479aa794e5b3d3f7d, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6345870637635817556, guid: 9ac080b2e19b529479aa794e5b3d3f7d, type: 3}
       propertyPath: GameManager1
       value: 
       objectReference: {fileID: 6915417381548870200}
+    - target: {fileID: 6407981551263330698, guid: 9ac080b2e19b529479aa794e5b3d3f7d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 8137507297523010733, guid: 9ac080b2e19b529479aa794e5b3d3f7d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1370395164}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9ac080b2e19b529479aa794e5b3d3f7d, type: 3}
 --- !u!224 &4391660508913592076
@@ -1646,6 +1724,10 @@ PrefabInstance:
     - target: {fileID: 1146989389295485996, guid: ad081594be080b641bb4917b06278bf3, type: 3}
       propertyPath: m_Name
       value: level-3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1146989389295485996, guid: ad081594be080b641bb4917b06278bf3, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2816997491371273089, guid: ad081594be080b641bb4917b06278bf3, type: 3}
       propertyPath: m_LocalPosition.x

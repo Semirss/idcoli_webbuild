@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class AcidDrip : MonoBehaviour
@@ -8,9 +8,17 @@ public class AcidDrip : MonoBehaviour
     private float sinkSpeed = 3f;
     private float sinkTimer;
     public float shrinkAmount = 0.5f;
-    private bool _hasTriggerd = false;
     private Rigidbody2D rb;
     private Collider2D col;
+
+    void OnEnable()
+    {
+        // Reset states when reused from pool
+        isSinking = false;
+        sinkTimer = 0;
+        if (rb != null) rb.gravityScale = 1;
+        if (col != null) col.enabled = true;
+    }
 
     void Start()
     {
@@ -20,16 +28,15 @@ public class AcidDrip : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        //if (_hasTriggerd) return; // already handled, ignore further triggers
-        //_hasTriggerd = true;
-
         if (collision.transform.root.CompareTag("Bacteria"))
         {
             Bacteria bacteria = collision.transform.root.GetComponent<Bacteria>();
             if (bacteria != null)
             {
                 bacteria.AdjustSize(-shrinkAmount);
-                Destroy(gameObject);
+
+                // ← FIXED
+                DripPool.Instance.ReturnDrip(gameObject);
             }
         }
         else if (collision.CompareTag("AcidPool"))
@@ -48,9 +55,9 @@ public class AcidDrip : MonoBehaviour
         }
         else if (collision.CompareTag("Ground"))
         {
-            Destroy(gameObject);
+            // ← FIXED
+            DripPool.Instance.ReturnDrip(gameObject);
         }
-
     }
 
     void Update()
@@ -62,7 +69,8 @@ public class AcidDrip : MonoBehaviour
             sinkTimer -= Time.deltaTime;
             if (sinkTimer <= 0f)
             {
-                Destroy(gameObject);
+              
+                DripPool.Instance.ReturnDrip(gameObject);
             }
         }
     }
