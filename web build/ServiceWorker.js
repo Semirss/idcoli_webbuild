@@ -1,9 +1,9 @@
-const cacheName = "efuyegela-I,dcoli-1.0";
+const cacheName = "efuyegela-I,dcoli-2.0";
 const contentToCache = [
     "Build/web build.loader.js",
-    "Build/web build.framework.js.br",
-    "Build/web build.data.br",
-    "Build/web build.wasm.br",
+    "Build/web build.framework.js.unityweb",
+    "Build/web build.data.unityweb",
+    "Build/web build.wasm.unityweb",
     "TemplateData/style.css"
 
 ];
